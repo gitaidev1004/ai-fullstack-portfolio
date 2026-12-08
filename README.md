@@ -1,4 +1,4 @@
-# 2026 AI 풀스택 개발자 포트폴리오 완성 — 예제 소스 코드
+# 2027 AI 풀스택 개발자 포트폴리오 완성 — 예제 소스 코드
 
 Python 3.12 · FastAPI · Java 21 · Spring Boot 4 · Vue.js 3 · PostgreSQL ·
 Docker · AWS
