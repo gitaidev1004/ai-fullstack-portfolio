@@ -1,0 +1,75 @@
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --line: #d6dbe3;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --dark: #0f172a;
+  --radius: 10px;
+  --wrap: 1080px;        /* 본문 최대 너비 */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.page { padding: 36px 0 64px; }
+.page h1 { font-size: 30px; margin: 0 0 6px; }
+.page .lead { color: var(--muted); margin: 0 0 24px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.ghost { background: #fff; color: var(--primary); }
+
+/* ---------- 인쇄(=PDF 저장)할 때만 적용 ---------- */
+@media print {
+  /* 용지 여백. A4 기준 위아래 15mm, 좌우 14mm */
+  @page { size: A4; margin: 15mm 14mm; }
+
+  body { background: #fff; }
+
+  /* 화면에만 필요한 것들은 숨긴다 */
+  .hd, .ft, .no-print { display: none !important; }
+
+  .wrap { max-width: none; padding: 0; }
+  .page { padding: 0; }
+
+  /* 종이에서는 테두리와 그림자가 지저분하다 */
+  .sheet { border: 0; border-radius: 0; padding: 0; }
+
+  /* 항목이 페이지 경계에서 잘리지 않게 한다 */
+  .pr, .plain li { break-inside: avoid; }
+  h2 { break-after: avoid; }
+
+  /* 배경색을 그대로 인쇄한다 */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* 링크 주소를 괄호로 함께 찍는다 */
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; }
+}

@@ -1,0 +1,5 @@
+# pgvector 확장이 포함된 이미지로 교체한다.
+# docker compose 는 override 파일을 자동으로 합쳐서 적용한다.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16

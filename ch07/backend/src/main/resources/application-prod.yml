@@ -1,0 +1,33 @@
+# 운영 환경 전용 설정 — SPRING_PROFILES_ACTIVE=prod 일 때 적용
+spring:
+  jpa:
+    show-sql: false              # 운영에서는 끈다
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    root: INFO
+    com.aifullstack.backend: INFO
+    org.hibernate.SQL: WARN
+  file:
+    name: /app/logs/application.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    tags:
+      application: ai-fullstack-backend
+
+# 운영에서는 Swagger 를 닫는다
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

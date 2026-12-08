@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-fullstack-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aidb
+    username: aiuser
+    password: aidev1234          # 학습용. 운영에서는 환경 변수로 주입
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate         # 표를 건드리지 않고 일치 여부만 확인
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 100
+    open-in-view: false
+    show-sql: true
+
+  jackson:
+    time-zone: Asia/Seoul
+    serialization:
+      write-dates-as-timestamps: false
+
+# ---------- 사용자 정의 설정 ----------
+app:
+  jwt:
+    secret: change-me-to-a-long-random-string-at-least-32-bytes
+    expire-minutes: 60
+  cors:
+    allowed-origins: http://localhost:5173
+  ai-backend:
+    base-url: http://localhost:8000
+    timeout-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.aifullstack.backend: DEBUG
+    org.hibernate.SQL: DEBUG

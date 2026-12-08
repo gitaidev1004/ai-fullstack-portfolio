@@ -1,0 +1,46 @@
+# ---------- 비밀 정보 (가장 중요) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ---------- Java / Gradle ----------
+build/
+.gradle/
+out/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------- Node / Vue ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+npm-debug.log*
+
+# ---------- 편집기 ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+
+# ---------- 운영체제 ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 로그와 업로드 ----------
+*.log
+logs/
+uploads/
+*.db
